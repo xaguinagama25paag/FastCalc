@@ -45,6 +45,7 @@ class MainActivity : AppCompatActivity() {
     lateinit var tutoriala: Button
     lateinit var atzeratu: Button
     lateinit var tutoTextua: TextView
+    lateinit var bidak: TextView
     var score: Int = 1;
     var denbora: Int = 10
     var dificultad: Int = 2
@@ -60,9 +61,11 @@ class MainActivity : AppCompatActivity() {
     var distraitzen: Boolean = false
     var girazioa: Int = 0
     var distNum: Int = 0
+    var bizitzak: Int = 3
 
     private var musika: MediaPlayer? = null
     private var ondo: MediaPlayer? = null
+    private var gaizki: MediaPlayer? = null
     var tvTime: Boolean = false
     val timer: Timer = Timer()
     val timer2: Timer = Timer()
@@ -105,11 +108,14 @@ class MainActivity : AppCompatActivity() {
         tutoTextua = findViewById(R.id.tutoText)
         atzeratu = findViewById(R.id.atzera)
         hasiergif = findViewById(R.id.hasigif)
+        bidak = findViewById(R.id.lives)
         ondo = MediaPlayer.create(this,R.raw.youwin)
+        gaizki = MediaPlayer.create(this,R.raw.hurt)
         musika = MediaPlayer.create(this, R.raw.mike)
         musika?.start()
         musika?.isLooping = true
          fun jokatu() {
+             bizitzak = 3
             checky = true
              musika?.stop()
              if (tvTime){
@@ -137,6 +143,7 @@ class MainActivity : AppCompatActivity() {
             hasier.visibility = View.GONE
              zaila.visibility = View.GONE
              tutoriala.visibility = View.GONE
+             bidak.visibility = View.VISIBLE
             erantzun.setText("")
             erantzun.requestFocus()
             Thread.sleep(1)
@@ -306,42 +313,51 @@ class MainActivity : AppCompatActivity() {
                             1->galde.text = "$num1-$num2?"
                             2->galde.text = "$num1*$num2?"
                         }
-                    }else{
-                        erantzuna
-                        gameOver=true
-                        if (distraitzen){
-                            distrakzioa.visibility = View.GONE
-                            distrakzioa2.visibility = View.GONE
-                            distrakzioa3.visibility = View.GONE
-                            distrakzioa4.visibility = View.GONE
-                            distrakzioa5.visibility = View.GONE
-                            distraitzen = false
-                        }
-                        puntu.visibility = View.INVISIBLE
-                        erantzun.visibility = View.GONE
-                        galde.visibility = View.INVISIBLE
-                        denbor.text = "AMAIERA \n Puntuazio finala: $score"
-                        if (!checking){
-                            timer2.schedule(task2,0,20)
-                            checking = true
-                        }
-                        if (score<10){
-                            scoregif = findViewById(R.id.scoreGifLau)
-                        }else if (score<100){
-                            scoregif = findViewById(R.id.scoreGifHiru)
-                        }else if (score<1000){
-                            scoregif = findViewById(R.id.scoreGifBat)
+                    }else {
+                        gaizki?.start()
+                        if (bizitzak == 0) {
+                            gameOver = true
+                            if (distraitzen) {
+                                distrakzioa.visibility = View.GONE
+                                distrakzioa2.visibility = View.GONE
+                                distrakzioa3.visibility = View.GONE
+                                distrakzioa4.visibility = View.GONE
+                                distrakzioa5.visibility = View.GONE
+                                distraitzen = false
+                            }
+                            puntu.visibility = View.INVISIBLE
+                            erantzun.visibility = View.GONE
+                            galde.visibility = View.INVISIBLE
+                            denbor.text = "AMAIERA \n Puntuazio finala: $score"
+                            if (!checking) {
+                                timer2.schedule(task2, 0, 20)
+                                checking = true
+                            }
+                            if (score < 10) {
+                                scoregif = findViewById(R.id.scoreGifLau)
+                            } else if (score < 100) {
+                                scoregif = findViewById(R.id.scoreGifHiru)
+                            } else if (score < 1000) {
+                                scoregif = findViewById(R.id.scoreGifBat)
+                            } else {
+                                scoregif = findViewById(R.id.scoreGifBi)
+
+                            }
+                            checked = false
+                            scoregif.visibility = View.VISIBLE
+                            berri.visibility = View.VISIBLE
+
+
                         }else{
-                            scoregif = findViewById(R.id.scoreGifBi)
+                            bizitzak--
+                            when(bizitzak){
+                                2->bidak.text = "❤❤"
+                                1->bidak.text = "❤"
+                                0 ->bidak.text = ""
+                            }
 
                         }
-                        checked= false
-                        scoregif.visibility =View.VISIBLE
-                        berri.visibility = View.VISIBLE
-
-
                     }
-
                 }
             }
         }
@@ -370,11 +386,13 @@ class MainActivity : AppCompatActivity() {
             zaila.visibility = View.VISIBLE
             hasier.visibility = View.VISIBLE
             tutoriala.visibility = View.VISIBLE
+             bidak.visibility = View.INVISIBLE
             tvTime = false
             checky = false
              girazioa=0
              galde.rotation = 0F
              distNum=0
+             bidak.text = "❤❤❤"
         }
         hasier.setOnClickListener(object : View.OnClickListener {
             override fun onClick(v: View) {
