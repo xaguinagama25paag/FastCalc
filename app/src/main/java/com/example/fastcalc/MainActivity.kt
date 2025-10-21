@@ -20,7 +20,7 @@ import pl.droidsonroids.gif.GifImageView;
 
 class MainActivity : AppCompatActivity() {
 
-    lateinit var main : androidx.constraintlayout.widget.ConstraintLayout
+    lateinit var main : ConstraintLayout
     lateinit var titulo: TextView
     lateinit var hasier: Button
     lateinit var berri: Button
@@ -105,10 +105,10 @@ class MainActivity : AppCompatActivity() {
         tutoTextua = findViewById(R.id.tutoText)
         atzeratu = findViewById(R.id.atzera)
         hasiergif = findViewById(R.id.hasigif)
-        musika?.isLooping = true
         ondo = MediaPlayer.create(this,R.raw.youwin)
         musika = MediaPlayer.create(this, R.raw.mike)
         musika?.start()
+        musika?.isLooping = true
          fun jokatu() {
             checky = true
              musika?.stop()
